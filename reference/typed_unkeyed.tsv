@@ -9,7 +9,6 @@ README.md:31	five product lines	5	product-line count, all time	reference/canonic
 README.md:33	902 stores	902	store count in scan data	prose only (canon universe.stores_total.all_time = 640; 902 not traced)	prose-only	yes
 README.md:34	~500 doors	500	Walmart door count, approximate	prose only	prose-only	yes
 README.md:34	~80	80	Costco door count, approximate	prose only	prose-only	yes
-README.md:34	~120	120	Whole Foods door count, approximate	prose only	prose-only	yes
 README.md:34	6 contracted retailers	6	retailer count, all time	reference/canonical_values.json universe.retailers.all_time	prose-only	no
 README.md:35	3 distributors	3	distributor count, all time	reference/canonical_values.json universe.distributors.all_time	prose-only	no
 README.md:38	50-SKU set	50	SKU universe, all time	reference/canonical_values.json universe.skus_total.all_time	prose-only	no
