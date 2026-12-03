@@ -1,5 +1,5 @@
 # Retired Cinderhaven figures/strings — generated from canonical_values.yml `supersedes:` by verify_canonical.py.
-# generated 2026-11-17 | platform 1f20fa4
+# generated 2026-12-02 | platform 99b41df
 # The drift gate fails a build on any hit (excluding history/SUPERSEDES docs and per-repo allowlists). Do not edit by hand.
 Cinderhaven Foods
 Wegmans
@@ -36,9 +36,23 @@ eight cost dimensions
 $19.6M
 $1.4M–$3.1M
 $1.4M-$3.1M
+$1.4M–$2.3M
+$1.4M-$2.3M
+$1.4M to $2.3M
+$1.4 million and $2.3 million
 $1.65M
 $228,845
 83 cents arrived
 $500 per load
 $298K
 $894K
+$499,200
+499,200
+$499K
+-$36,320
+−$36,320
+&minus;$36,320
+-$156,352
+−$156,352
+&minus;$156,352
+$156,352

@@ -1,8 +1,8 @@
 {
  "_generated": {
-  "generated": "2026-11-17",
+  "generated": "2026-12-02",
   "generator": "scripts/verify_canonical.py",
-  "platform_head": "1f20fa4",
+  "platform_head": "99b41df",
   "source": "reference/canonical_values.yml",
   "verified_against_production": "2026-07-29"
  },
@@ -33,10 +33,14 @@
   }
  },
  "chargebacks": {
+  "all_count": {
+   "all_time": 3357
+  },
   "distributor_count": {
    "all_time": 484
   },
   "retailer_amount": {
+   "all_time": 446200.06,
    "cy2023": 148475.03,
    "cy2024": 153731.26,
    "cy2025": 134314.2,
@@ -52,6 +56,18 @@
    "trailing_12m": 949,
    "trailing_24m": 1936,
    "trailing_36m": 2842
+  },
+  "retailer_data_defect_annualized": {
+   "all_time": 92616.66
+  },
+  "retailer_non_data_annualized": {
+   "all_time": 52097.04
+  },
+  "retailer_preventable_amount": {
+   "all_time": 324887.78
+  },
+  "retailer_preventable_pct": {
+   "all_time": 0.7281
   }
  },
  "cogs": {
@@ -141,11 +157,20 @@
   "tail_supplier_invoices": "2026-01-31||"
  },
  "deductions": {
+  "cross_channel_annualized": {
+   "all_time": 436804.72
+  },
   "cross_channel_rows": {
    "all_time": 16917
   },
   "cross_channel_total": {
    "all_time": 1346814.55
+  },
+  "cross_channel_uncontested_rows": {
+   "all_time": 10906
+  },
+  "cross_channel_uncontested_total": {
+   "all_time": 877620.26
   },
   "distributor_total": {
    "cy2023": 71786.02,
@@ -188,11 +213,39 @@
    "trailing_12m": 396833.39,
    "trailing_24m": 793678.88,
    "trailing_36m": 1116467.53
+  },
+  "retailer_types": {
+   "all_time": 9
   }
  },
  "deductions_recovery": {
+  "cross_channel_dispute_rate_pct": {
+   "all_time": 35.53
+  },
+  "cross_channel_recovered_per_deduction_pct": {
+   "all_time": 14.6
+  },
+  "cross_channel_recovered_per_disputed_pct": {
+   "all_time": 41.92
+  },
   "retailer_recovery_rate": {
    "all_time": 0.1421
+  }
+ },
+ "dimension": {
+  "hero_gdsn_freight_class": {
+   "current_catalog": 55
+  },
+  "portfolio_divergence_cost_annual": {
+   "current_catalog": 208310.87
+  }
+ },
+ "disputes": {
+  "cross_channel_filed": {
+   "all_time": 6011
+  },
+  "cross_channel_recovered": {
+   "all_time": 196694.71
   }
  },
  "distribution": {
@@ -238,6 +291,9 @@
   }
  },
  "fulfillment": {
+  "fill_rate_b2b_units": {
+   "window_20230102_20260107": 0.9931
+  },
   "fill_rate_internal_pct": {
    "cy2023": 99.24,
    "cy2024": 99.26,
@@ -246,6 +302,9 @@
    "trailing_12m": 99.21,
    "trailing_24m": 99.23,
    "trailing_36m": 99.23
+  },
+  "gap_infull_walmart_pts": {
+   "full_corpus": 12.66
   },
   "gap_walmart_pts": {
    "cy2023": 14.99,
@@ -378,12 +437,35 @@
    "was": "10669827.88"
   }
  ],
+ "launch_model": {
+  "walmart_example_gross_revenue_year1": {
+   "fixed_inputs": 637312
+  },
+  "walmart_example_net_cash_impact_year1": {
+   "fixed_inputs": -1583.89
+  },
+  "walmart_example_peak_cash_trough": {
+   "fixed_inputs": -91978.67
+  }
+ },
  "lifecycle": {
   "distributor_cents_per_dollar": {
    "all_time": 93.13
   },
   "retailer_cents_per_dollar": {
    "all_time": 87.22
+  },
+  "retailer_dtc_cents_per_dollar": {
+   "trailing_36m": 87.21
+  },
+  "retailer_dtc_gross": {
+   "trailing_36m": 50448871.83
+  },
+  "retailer_dtc_net": {
+   "trailing_36m": 43994135.21
+  },
+  "time_to_cash_slowest_retailer_avg_days": {
+   "trailing_36m": 28.3
   },
   "wholesale_cents_per_dollar": {
    "all_time": 89.08
@@ -392,6 +474,18 @@
  "margin": {
   "contribution_commercial_pct": {
    "all_time": 49.01
+  },
+  "contribution_distributor_blended": {
+   "fy2024_2026": 0.4564
+  },
+  "contribution_retail_blended": {
+   "fy2024_2026": 0.51
+  },
+  "distributor_minus_retail_contribution_per_1m": {
+   "fy2024_2026": -53589.0
+  },
+  "dtc_contribution_per_unit": {
+   "fy2024_2026": 8.73
   },
   "gross_at_landed_pct": {
    "all_time": 43.46
@@ -428,6 +522,9 @@
   },
   "sku_loaded_min_pct": {
    "all_time": 25.81
+  },
+  "walmart_contribution_per_unit": {
+   "fy2024_2026": 1.86
   }
  },
  "meta": {
@@ -441,9 +538,28 @@
   "verified_against_production": "2026-07-29",
   "workflow_run": 30488858977
  },
+ "otif": {
+  "walmart_exposure_annual": {
+   "full_corpus": 57196.45
+  },
+  "walmart_fines_annual": {
+   "full_corpus": 23696.78
+  },
+  "walmart_velocity_damage_annual_modeled": {
+   "full_corpus": 33499.67
+  }
+ },
  "payments": {
   "retailer_mean_deduction_rate": {
    "all_time": 0.1274
+  }
+ },
+ "price": {
+  "retail_avg_unit": {
+   "cy2025": 8.07
+  },
+  "walmart_realized_wholesale": {
+   "all_time": 3.8495
   }
  },
  "price_history": {
@@ -456,6 +572,192 @@
   "grain": "sku x retailer x effective_date (2023-01-01 baseline + subsequent price-change events)",
   "provenance": "observed against live raw.price_history 2026-08-01 (read-only proxy); pending canonical_gather.sql",
   "row_count": 407
+ },
+ "producers": {
+  "chargebacks.retailer_preventable_amount.all_time": {
+   "file": "frontend/public/json/summary.json",
+   "json": "total_preventable",
+   "kind": "export",
+   "repo": "chargeback-prediction-model"
+  },
+  "chargebacks.retailer_preventable_pct.all_time": {
+   "file": "frontend/public/json/summary.json",
+   "json": "preventable_pct",
+   "kind": "export",
+   "repo": "chargeback-prediction-model"
+  },
+  "dimension.hero_gdsn_freight_class.current_catalog": {
+   "file": "frontend/src/data/hero.json",
+   "json": "cost.ltl_reclass.basis.gdsn_class",
+   "kind": "export",
+   "repo": "dimension-weight-integrity"
+  },
+  "dimension.portfolio_divergence_cost_annual.current_catalog": {
+   "file": "frontend/src/data/all_skus.json",
+   "json": "aggregate.total_annual_cost",
+   "kind": "export",
+   "repo": "dimension-weight-integrity"
+  },
+  "fulfillment.fill_rate_b2b_units.window_20230102_20260107": {
+   "file": "web/public/data/meta.json",
+   "json": "overall_fill_rate",
+   "kind": "export",
+   "repo": "short-ship-cost"
+  },
+  "fulfillment.gap_infull_walmart_pts.full_corpus": {
+   "file": "frontend/src/data/summary.json",
+   "json": "infull_gap_pts",
+   "kind": "export",
+   "repo": "otif-blind-spot"
+  },
+  "launch_model.walmart_example_gross_revenue_year1.fixed_inputs": {
+   "file": "test_golden.py",
+   "kind": "fixed_input",
+   "regex": "\"gross_revenue_year1\": (-?[\\d.]+),",
+   "repo": "cost-of-saying-yes",
+   "why": "the launch calculator on fixed example inputs; no warehouse value enters it; test_golden.py pins its output"
+  },
+  "launch_model.walmart_example_net_cash_impact_year1.fixed_inputs": {
+   "file": "test_golden.py",
+   "kind": "fixed_input",
+   "regex": "\"net_cash_impact_year1\": (-?[\\d.]+),",
+   "repo": "cost-of-saying-yes",
+   "why": "the launch calculator on fixed example inputs; no warehouse value enters it; test_golden.py pins its output"
+  },
+  "launch_model.walmart_example_peak_cash_trough.fixed_inputs": {
+   "file": "test_golden.py",
+   "kind": "fixed_input",
+   "regex": "trough_value == (-?[\\d.]+)",
+   "repo": "cost-of-saying-yes",
+   "why": "the launch calculator on fixed example inputs; no warehouse value enters it; test_golden.py pins its output"
+  },
+  "lifecycle.time_to_cash_slowest_retailer_avg_days.trailing_36m": {
+   "file": "frontend/public/json/retailers.json",
+   "json": "time_to_cash.0.avg_days",
+   "kind": "export",
+   "repo": "contract-to-cash"
+  },
+  "margin.contribution_distributor_blended.fy2024_2026": {
+   "file": "src/data/scenarios.json",
+   "json": "capital_allocation.distributor.margin_pct",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  },
+  "margin.contribution_retail_blended.fy2024_2026": {
+   "file": "src/data/scenarios.json",
+   "json": "capital_allocation.retailer.margin_pct",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  },
+  "margin.distributor_minus_retail_contribution_per_1m.fy2024_2026": {
+   "file": "src/data/scenarios.json",
+   "json": "capital_allocation.delta",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  },
+  "margin.dtc_contribution_per_unit.fy2024_2026": {
+   "file": "src/data/channels.json",
+   "json": "9.contribution_per_unit",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  },
+  "margin.walmart_contribution_per_unit.fy2024_2026": {
+   "file": "src/data/channels.json",
+   "json": "0.contribution_per_unit",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  },
+  "otif.walmart_exposure_annual.full_corpus": {
+   "file": "frontend/src/data/exposure.json",
+   "json": "total_exposure",
+   "kind": "export",
+   "repo": "otif-blind-spot"
+  },
+  "otif.walmart_fines_annual.full_corpus": {
+   "file": "frontend/src/data/exposure.json",
+   "json": "annual_fines",
+   "kind": "export",
+   "repo": "otif-blind-spot"
+  },
+  "otif.walmart_velocity_damage_annual_modeled.full_corpus": {
+   "file": "frontend/src/data/exposure.json",
+   "json": "annual_velocity_damage",
+   "kind": "export",
+   "repo": "otif-blind-spot"
+  },
+  "product_data.chargeback_cost_annual.causal_attribution": {
+   "file": "shiny/app.R",
+   "kind": "fixed_input",
+   "regex": "last <- reactiveValues\\(N = 50, R = 4, C = (\\d+),",
+   "repo": "product-data-health-audit",
+   "why": "the causal attribution measured once (281 of 2,873 retailer chargebacks, CINDERHAVEN_CANONICAL.md); PDHA commits no export that recomputes it, and its Data Debt Calculator carries it as the fixed default. A causal regen that moves it must update both"
+  },
+  "revenue.kroger_gross_annual_avg.fy2024_2026": {
+   "file": "src/data/layers.json",
+   "json": "0.channels.7.value",
+   "kind": "export",
+   "repo": "channel-profitability-analysis"
+  },
+  "revenue.shipped_b2b.window_20230102_20260107": {
+   "file": "web/public/data/meta.json",
+   "json": "shipped_revenue",
+   "kind": "export",
+   "repo": "short-ship-cost"
+  },
+  "revenue.walmart_gross_annual_avg.fy2024_2026": {
+   "file": "src/data/layers.json",
+   "json": "0.channels.8.value",
+   "kind": "export",
+   "repo": "channel-profitability-analysis"
+  },
+  "revenue.whole_foods_gross_annual_avg.fy2024_2026": {
+   "file": "src/data/layers.json",
+   "json": "0.channels.5.value",
+   "kind": "export",
+   "repo": "channel-profitability-analysis"
+  },
+  "shortship.deductions.window_20230102_20260107": {
+   "file": "web/public/data/validation.json",
+   "json": "baseline_totals.deductions",
+   "kind": "export",
+   "repo": "short-ship-cost"
+  },
+  "shortship.total_cost.window_20230102_20260107": {
+   "file": "web/public/data/validation.json",
+   "json": "baseline_totals.total",
+   "kind": "export",
+   "repo": "short-ship-cost"
+  },
+  "shortship.total_cost_annual.window_20230102_20260107": {
+   "divide_by": 3,
+   "file": "web/public/data/validation.json",
+   "json": "baseline_totals.total",
+   "kind": "export",
+   "repo": "short-ship-cost"
+  },
+  "sku_scoring.quadrant_fix_or_kill_count.all_time": {
+   "file": "data/cinderhaven_scored.json",
+   "json": "meta.quadrant_counts.fix_or_kill",
+   "kind": "export",
+   "repo": "sku-rationalization-framework"
+  },
+  "sku_scoring.quadrant_kill_count.all_time": {
+   "file": "data/cinderhaven_scored.json",
+   "json": "meta.quadrant_counts.kill",
+   "kind": "export",
+   "repo": "sku-rationalization-framework"
+  },
+  "volume.units_walmart_annual_avg.fy2024_2026": {
+   "file": "src/data/scenarios.json",
+   "json": "walmart_volume_curve.2.volume_units",
+   "kind": "export",
+   "repo": "where-the-money-comes-from"
+  }
+ },
+ "product_data": {
+  "chargeback_cost_annual": {
+   "causal_attribution": 93000
+  }
  },
  "products": {
   "distinct_unit_weights": {
@@ -527,12 +829,20 @@
    "cy2023": 25276967.53,
    "cy2024": 25830835.66,
    "cy2025": 25332687.28,
+   "fy2025_apr_mar": 25674137.55,
+   "q1_2025": 5179671.96,
+   "q2_2025": 6056351.88,
+   "q3_2025": 5928954.3,
+   "q4_2025": 8167709.14,
    "trailing_12m": 25332687.28,
    "trailing_24m": 51163522.94,
    "trailing_36m": 76440490.47
   },
   "defect_sku_ttm": {
    "ttm_through_2025_12_27": 19487913.16
+  },
+  "dtc_chargebacks_lost": {
+   "trailing_36m": 1162.49
   },
   "dtc_gross": {
    "cy2023": 189654.73,
@@ -541,6 +851,15 @@
    "trailing_12m": 182672.08,
    "trailing_24m": 374182.7,
    "trailing_36m": 563837.43
+  },
+  "dtc_net": {
+   "trailing_36m": 523794.2
+  },
+  "dtc_processing_fees": {
+   "trailing_36m": 16913.95
+  },
+  "dtc_refunds": {
+   "trailing_36m": 21966.79
   },
   "gross_payments_distributor": {
    "cy2023": 7363461.6,
@@ -558,6 +877,9 @@
    "trailing_24m": 34177450.08,
    "trailing_36m": 49885034.4
   },
+  "kroger_gross_annual_avg": {
+   "fy2024_2026": 3519207.6
+  },
   "net_collected_retailer": {
    "cy2023": 13682328.24,
    "cy2024": 14627808.58,
@@ -574,6 +896,15 @@
    "trailing_24m": 67326868.93,
    "trailing_36m": 99058738.85,
    "ttm_through_2025_12_27": 33248389.92
+  },
+  "shipped_b2b": {
+   "window_20230102_20260107": 75543979.99
+  },
+  "walmart_gross_annual_avg": {
+   "fy2024_2026": 3596550.0
+  },
+  "whole_foods_gross_annual_avg": {
+   "fy2024_2026": 3277454.56
   },
   "wholesale_distributor": {
    "cy2023": 8064242.64,
@@ -650,6 +981,40 @@
  "shipments": {
   "asn_late_rate": {
    "all_time": 0.0857
+  }
+ },
+ "shortship": {
+  "deductions": {
+   "window_20230102_20260107": 87490.49
+  },
+  "total_cost": {
+   "window_20230102_20260107": 887699.01
+  },
+  "total_cost_annual": {
+   "window_20230102_20260107": 295900
+  }
+ },
+ "sku_scoring": {
+  "cannibalization_risk_p75": {
+   "all_time": 0.07455
+  },
+  "complexity_ratio_p75": {
+   "all_time": 0.3012
+  },
+  "loaded_margin_pct_p25": {
+   "all_time": 48.43
+  },
+  "quadrant_fix_or_kill_count": {
+   "all_time": 13
+  },
+  "quadrant_kill_count": {
+   "all_time": 19
+  },
+  "shelf_cost_p75": {
+   "all_time": 119627.83
+  },
+  "velocity_uspw_p25": {
+   "all_time": 4.3606
   }
  },
  "supersedes": [
@@ -786,12 +1151,28 @@
    "token": "$19.6M"
   },
   {
-   "reason": "retired thesis range (en-dash form); superseded 2026-06-14, current range $1.4M\u2013$2.3M/yr",
+   "reason": "retired thesis range (en-dash form); superseded 2026-06-14, current range $508K-$674K a year",
    "token": "$1.4M\u2013$3.1M"
   },
   {
    "reason": "retired thesis range (ASCII-hyphen form of the same range)",
    "token": "$1.4M-$3.1M"
+  },
+  {
+   "reason": "retired thesis range (en-dash form); superseded 2026-12-01 by $508K-$674K a year (ten decisions, three costed)",
+   "token": "$1.4M\u2013$2.3M"
+  },
+  {
+   "reason": "retired thesis range (ASCII-hyphen form); current $508K-$674K a year",
+   "token": "$1.4M-$2.3M"
+  },
+  {
+   "reason": "retired thesis range (prose form); current $508K-$674K a year",
+   "token": "$1.4M to $2.3M"
+  },
+  {
+   "reason": "retired thesis range (spelled-out form); current $508K-$674K a year",
+   "token": "$1.4 million and $2.3 million"
   },
   {
    "reason": "retired deduction-backlog rendering (old copy \u2192 now $1.35M). NB: rounds the LIVE trade.structural_allowance.cy2025 ($1,653,699.53) \u2014 a legitimate structural-allowance rendering must use the full figure or be allowlisted.",
@@ -816,6 +1197,46 @@
   {
    "reason": "short-ship pre-2026-09-30 Walmart rule; current $296K/yr, $888K/3yr",
    "token": "$894K"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, gross revenue Year 1; current $637,312",
+   "token": "$499,200"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, gross revenue Year 1; current $637,312 (no-$ form)",
+   "token": "499,200"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, gross revenue Year 1; current $637,312 (rounded form)",
+   "token": "$499K"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, net cash Year 1; current -$1,584 (plain hyphen)",
+   "token": "-$36,320"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, net cash Year 1; current -$1,584 (minus sign)",
+   "token": "\u2212$36,320"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, net cash Year 1; current -$1,584 (HTML entity)",
+   "token": "&minus;$36,320"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, peak cash trough; current -$91,979 (plain hyphen)",
+   "token": "-$156,352"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, peak cash trough; current -$91,979 (minus sign)",
+   "token": "\u2212$156,352"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, peak cash trough; current -$91,979 (HTML entity)",
+   "token": "&minus;$156,352"
+  },
+  {
+   "reason": "retired 2026-12-02: old launch example, peak cash trough; current -$91,979 (printed unsigned as working capital needed)",
+   "token": "$156,352"
   }
  ],
  "trade": {
@@ -863,6 +1284,9 @@
    "trailing_24m": 134377.94,
    "trailing_36m": 328890.88
   },
+  "rate_card_sprouts_pct": {
+   "all_time": 9.0
+  },
   "structural_allowance": {
    "cy2023": 1494739.52,
    "cy2024": 1602976.44,
@@ -906,6 +1330,26 @@
    "trailing_12m": 9127,
    "trailing_24m": 9584,
    "trailing_36m": 9943
+  },
+  "stores_by_retailer": {
+   "costco": {
+    "all_time": 60
+   },
+   "kroger": {
+    "all_time": 150
+   },
+   "regional_group": {
+    "all_time": 40
+   },
+   "sprouts": {
+    "all_time": 90
+   },
+   "walmart": {
+    "all_time": 180
+   },
+   "whole_foods": {
+    "all_time": 120
+   }
   },
   "stores_selling": {
    "cy2023": 640,
@@ -967,6 +1411,9 @@
    "trailing_12m": 4004933,
    "trailing_24m": 8353464,
    "trailing_36m": 12296082
+  },
+  "units_walmart_annual_avg": {
+   "fy2024_2026": 934280
   }
  },
  "workingcapital": {

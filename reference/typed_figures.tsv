@@ -1,0 +1,10 @@
+# Figures this repo prints as text whose value is a canon key (plan U22). scripts/render_canon_figures.py checks
+# them in CI and restates them with --write. Columns: see that script.
+file	key	scale	spec	text
+README.md	universe.skus_total.all_time	1	.0f	company with {} SKUs
+README.md	universe.skus_total.all_time	1	.0f	full {}-SKU set
+tests/test_canonical_regression.py	distribution.authorizations.trailing_36m	1	,.0f	(16 Regional Group); {} distribution
+tests/test_canonical_regression.py	revenue.retail_scan.trailing_12m	1	,.2f	revenue == ${} (VERIFIED
+tests/test_canonical_regression.py	distribution.authorizations.trailing_36m	1	,.0f	"""Canonical: {} distribution
+tests/test_canonical_regression.py	distribution.authorizations.cy2023	1	,.0f	({} cy2023
+tests/test_canonical_regression.py	distribution.authorizations.cy2025	1	,.0f	+ {} in 2025)

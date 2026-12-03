@@ -19,3 +19,5 @@ jobs:
           python-version: "3.12"
       - name: Canonical drift gate
         run: python scripts/check_canonical_drift.py
+      - name: Printed figures equal their canon keys
+        run: python scripts/render_canon_figures.py

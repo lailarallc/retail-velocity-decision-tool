@@ -43,7 +43,7 @@ TABLE_NEEDLE = re.compile(r"\btruth\s*\.\s*\"?(" + "|".join(TRUTH_TABLES) + r")\
 SEARCH_PATH_NEEDLE = re.compile(r"search_path\s*(=|\bto\b)\s*[^;\n]*\btruth\b", re.IGNORECASE)
 
 GENERATOR_PREFIX = "seed_"
-GENERATOR_MODULES = ("generation", "realism_bundle",
+GENERATOR_MODULES = ("generation", "realism_bundle", "truth_writer",  # the one truth writer (U12)
                      # U15: the vendored generators import each other by bare name, so a copy can too
                      "group8_dtc", "group9_ledger", "group10_floors", "group11_compliance")
 VENDOR_REALISM = "vendor/realism"
