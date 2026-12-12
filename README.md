@@ -48,15 +48,7 @@ cp .env.example .env   # set DATABASE_URL
 cd app && python run.py
 ```
 
-The app connects to a Postgres database. To run locally, start the shared Docker Postgres from [refactor-older-cinderhaven-projects](https://github.com/MsShawnP/refactor-older-cinderhaven-projects):
-
-```bash
-# In the refactor-older-cinderhaven-projects repo:
-docker compose up
-
-# Then in this repo:
-cd app && python run.py
-```
+The app connects to a Postgres database: the Cinderhaven Data Platform marts, read through `DATABASE_URL`.
 
 ## Tech stack
 
