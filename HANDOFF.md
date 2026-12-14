@@ -148,3 +148,7 @@
 4. tests/test_health.py tests a stand-in Flask app, not run.py's /health.
 5. Security, lower: allowlist retailer/product_line/SKU inputs before data calls (DoS + path hardening, app/data.py:61,72,102,150,828); security headers (after_request); non-root USER in Dockerfile; xlsxwriter strings_to_formulas=False.
 6. Ruff errors outside CI scope (26: bake_views.py, reload_postgres.py, client_mode.py, export_from_postgres.py). 12 remote branches to triage. PLAN 2026-12-03 arc sits under "Out of Scope" — move it.
+
+## 2026-12-12 — NEEDS-YOU batch
+
+- 2026-12-12 #67: README "Quick start" no longer sends readers to the archived refactor-older-cinderhaven-projects repo for a Docker Postgres. The repo documents no other local DB setup, so the pointer and its code block are gone; one line now says the app reads the Cinderhaven Data Platform marts through `DATABASE_URL`. Branch `claude/improve-2026-12-11` (worktree `retail-velocity-decision-tool-improve-2026-12-11`), local only. Note: `.env.example` still defaults `DATABASE_URL` to localhost:5432, which on this machine can be the prod fly proxy; not changed here.
