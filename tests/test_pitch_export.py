@@ -116,3 +116,17 @@ def test_excel_writes_leading_equals_as_text(monkeypatch):
     ws = openpyxl.load_workbook(BytesIO(out["content"]))["Summary"]
     assert ws["B4"].value == "=1+2"
     assert ws["B4"].data_type == "s"
+
+
+def test_view_excel_export_writes_leading_equals_as_text():
+    # The per-view Download buttons use components.excel_download_data.
+    from io import BytesIO
+
+    import openpyxl
+
+    from components import excel_download_data
+
+    out = excel_download_data(pd.DataFrame({"Product Name": ["=1+2"]}), "Sheet1", "x")
+    cell = openpyxl.load_workbook(BytesIO(out["content"]))["Sheet1"]["A2"]
+    assert cell.value == "=1+2"
+    assert cell.data_type == "s"

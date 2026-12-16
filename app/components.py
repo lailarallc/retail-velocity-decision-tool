@@ -142,7 +142,11 @@ def excel_download_data(
             return dcc.send_bytes(info["content"], info["filename"])
     """
     buf = BytesIO()
-    with pd.ExcelWriter(buf, engine="xlsxwriter") as writer:
+    # Text that starts with "=" stays text, not a formula (same as pitch_export).
+    with pd.ExcelWriter(
+        buf, engine="xlsxwriter",
+        engine_kwargs={"options": {"strings_to_formulas": False}},
+    ) as writer:
         df.to_excel(writer, sheet_name=sheet_name, index=False)
     return {
         "content": buf.getvalue(),
