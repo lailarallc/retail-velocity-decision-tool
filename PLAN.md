@@ -195,7 +195,40 @@ dollar figures corrected; no NameError; AA contrast passes (once deployed).
 
 ---
 
+## Improvement Arc (2026-12-16): Input hardening and export correctness
+
+**Goal:** Improvement pass: close the open security items from the 2026-12-07 pass that can be finished and tested in one sitting, and fix the pitch-export case figures.
+
+**Why this arc, why now:** Batch /improve run on 2026-12-16 (orchestrator listed the repo as overdue; PLAN's own next review was 2027-01-04). No owner interview (batch rule); open items from HANDOFF 2026-12-07 counted as owner concerns. Audit: 299 tests green, ruff clean, gitleaks clean in history (2 known placeholders in the tree).
+
+**Tasks:**
+- [x] Baked-view file names built from visitor filter values cannot leave data/baked_views
+- [x] Pitch export Production sheet: per-SKU cases to 2 decimals (matches the view), missing case pack blank
+- [x] Excel files (pitch export and per-view downloads): text starting with "=" stays text
+- [x] tests/test_health.py tests run.py's real /health (200 and 503), with .env and Sentry kept out
+- [x] Responses send X-Content-Type-Options: nosniff and Referrer-Policy
+- [x] .env.example no longer defaults DATABASE_URL to localhost:5432
+
+**Out of scope:**
+- Read-only DB role for the web app (credentials; owner)
+- X-Frame-Options / CSP (embedding and Dash inline scripts unchecked)
+- Non-root USER in the Dockerfile (Fly volume at /cache is root-owned; needs a deploy test)
+- Allowlisting every filter value before data calls (cache-fill DoS; larger change)
+- Ruff errors outside CI scope (scripts), 12+ remote branches to triage, moving the 2026-12-03 arc out of "Out of Scope"
+- 2026-12-03 open items (phone layout look, desktop table reach, PDF long names, blog figures)
+
+**Definition of done:** each task has a test that fails on origin/main and passes here; CI command `pytest tests/ -v -m "not db"` green (307 passed); ruff clean on app/ tests/.
+
+---
+
 ## Improvement History
+
+### 2026-12-16 — Improvement pass (batch)
+- **Trigger:** Scheduled batch review (orchestrator wave 2).
+- **What was reviewed:** workflow files, HANDOFF open items, tests (CI filter), ruff, gitleaks over full history and tree, manual security pass, ce-code-review (correctness, security, testing, Python/maintainability, learnings).
+- **What was fixed (8 commits, 299 -> 307 tests, branch claude/improve-2026-12-16, NOT pushed):** baked-view name guard; pitch-export Production cases to 2 decimals, NaN blank; Excel formula injection off in pitch export and per-view downloads; real /health test; nosniff + Referrer-Policy headers; .env.example DATABASE_URL blank.
+- **Deferred:** read-only DB role (owner), X-Frame-Options/CSP, non-root image, filter allowlist, scripts ruff, branch triage. See DECISIONS 2026-12-16.
+- **Next review:** 2027-01-13
 
 ### 2026-12-07 — Improvement pass (security + correctness)
 - **Trigger:** Scheduled review, overdue since 2026-10-21. Run as a test of the fleet-wide pass.

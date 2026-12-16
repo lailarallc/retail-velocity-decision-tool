@@ -300,3 +300,12 @@ schema.
 - **Owner ruling, same day:** remove it from history anyway; a reader of public history should not see a credential-shaped string. `git filter-repo --replace-text` turned `postgres:REDACTED@` into `postgres@` in every commit of the 10 public repos, force-pushed with leases (this repo's main protection lifted for the push, then restored). Every changed line was the swap; this repo's tip tree did not change. Backup bundles: `~/history-rewrite-backups-2026-12-08`. GitHub keeps old commits reachable by SHA until GitHub Support purges them.
 - **Scope:** the five remaining gitleaks findings here (defaults `postgres` and `user:pass`), listed by fingerprint in `.gitleaksignore` so a full-history scan is clean and a new finding stands out.
 - **Do not:** call a scanner hit a real secret, or plan a rotation or history rewrite, before checking the matched value against placeholders (`REDACTED`, `password`, `changeme`, `<...>`) by comparison, never by printing it. Add a fingerprint to `.gitleaksignore` only once the value is proven a placeholder or dead.
+
+## 2026-12-16: Batch improvement pass calls
+
+- **Baked-view names are allowlisted** to `[A-Za-z0-9_-]`; anything else skips the bake and uses the parameterized SQL path. All 69 committed bake names match. Risk accepted: a future product line or SKU with `&`, `.` or an apostrophe would quietly lose its bake; add it to the pattern then.
+- **Pitch-export Production rows use 2 decimals**, the same as the Production view's grid. Totals still go through `calcs.sum_cases` (DECISIONS 2026-12-07); only the per-row display changed. HANDOFF 2026-12-07 recommended 1 decimal; 2 was chosen to match the view.
+- **Excel exports write strings as text** (`strings_to_formulas: False`) in both the pitch workbook and `components.excel_download_data`.
+- **Headers:** nosniff and `Referrer-Policy: strict-origin-when-cross-origin` only. No X-Frame-Options or CSP until someone checks whether the page is framed anywhere and what Dash's inline scripts need.
+- **Non-root Docker user deferred:** the Fly volume at `/cache` is root-owned and `data.py` writes the cache there; switching users without a deploy test could break caching.
+- **Safe defaults taken for the owner (batch rule):** no change to DB roles or credentials; nothing pushed, merged or deployed; this repo deploys on push, so merging is the owner's call.
