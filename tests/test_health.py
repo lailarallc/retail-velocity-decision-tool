@@ -21,6 +21,10 @@ def client():
 
     sys.modules.pop("run", None)
     with (
+        # run.py loads the repo .env and starts Sentry when SENTRY_DSN is set;
+        # neither belongs in a test process.
+        patch("dotenv.load_dotenv"),
+        patch.dict("os.environ", {"SENTRY_DSN": ""}),
         patch.object(data, "warm_default_view"),
         patch.object(data, "warm_cache"),
         patch.object(validation, "validate_data_contract", return_value=[]),
@@ -60,7 +64,8 @@ def test_health_503_when_database_is_down(client):
     assert resp.get_json() == {"status": "db_unavailable"}
 
 
-def test_responses_carry_security_headers(client):
-    resp = client.get("/health")
+@pytest.mark.parametrize("path", ["/health", "/no-such-page"])
+def test_responses_carry_security_headers(client, path):
+    resp = client.get(path)
     assert resp.headers["X-Content-Type-Options"] == "nosniff"
     assert resp.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
