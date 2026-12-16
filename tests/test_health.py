@@ -58,3 +58,9 @@ def test_health_503_when_database_is_down(client):
         resp = client.get("/health")
     assert resp.status_code == 503
     assert resp.get_json() == {"status": "db_unavailable"}
+
+
+def test_responses_carry_security_headers(client):
+    resp = client.get("/health")
+    assert resp.headers["X-Content-Type-Options"] == "nosniff"
+    assert resp.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
