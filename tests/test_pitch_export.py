@@ -96,3 +96,23 @@ class TestDisplayLaunch:
         result = _display_launch(df)
         assert "Launch Date" in result.columns
         assert result["Status"].iloc[0] == "On Track"
+
+
+def test_excel_writes_leading_equals_as_text(monkeypatch):
+    # A product line (posted by the visitor) or product name starting with
+    # "=" must land as text, not as a formula Excel would evaluate.
+    from io import BytesIO
+
+    import openpyxl
+
+    import pitch_export
+
+    empty = pd.DataFrame()
+    monkeypatch.setattr(pitch_export, "_gather", lambda *a: {
+        "latest": "2025-12-27", "shelf": empty, "production": empty,
+        "rationalization": empty, "launch": empty,
+    })
+    out = pitch_export.build_pitch_excel("All Retailers", "=1+2", 2.0)
+    ws = openpyxl.load_workbook(BytesIO(out["content"]))["Summary"]
+    assert ws["B4"].value == "=1+2"
+    assert ws["B4"].data_type == "s"

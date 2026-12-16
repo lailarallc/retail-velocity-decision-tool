@@ -150,7 +150,11 @@ def build_pitch_excel(
     data = _gather(retailer, product_line, threshold)
     buf = BytesIO()
 
-    with pd.ExcelWriter(buf, engine="xlsxwriter") as writer:
+    # Text that starts with "=" (a product name, say) stays text, not a formula.
+    with pd.ExcelWriter(
+        buf, engine="xlsxwriter",
+        engine_kwargs={"options": {"strings_to_formulas": False}},
+    ) as writer:
         wb = writer.book
 
         # -- Formats --
