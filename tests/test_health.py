@@ -1,44 +1,60 @@
-"""Test the /health endpoint returns 200."""
+"""The /health route in app/run.py: 200 when the database answers, 503 when not.
+
+The old test built its own Flask app with a stand-in /health, so it passed
+whatever run.py did. This one imports run.py with the startup work (cache
+warm-up, data-contract check) stubbed out and calls the real route.
+"""
 
 from __future__ import annotations
 
 import sys
-from pathlib import Path
+from contextlib import contextmanager
 from unittest.mock import MagicMock, patch
 
 import pytest
 
 
-def test_health_endpoint():
-    """The Flask /health route should return 200 with {"status": "ok"}."""
-    app_dir = Path(__file__).resolve().parent.parent / "app"
-    sys.path.insert(0, str(app_dir))
+@pytest.fixture(scope="module")
+def client():
+    import data
+    import validation
 
-    # Mock heavy imports that run.py triggers at module level
-    mock_modules = {
-        "dash": MagicMock(),
-        "dash.Dash": MagicMock(),
-        "dash_bootstrap_components": MagicMock(),
-        "dash_ag_grid": MagicMock(),
-        "flask_caching": MagicMock(),
-        "psycopg2": MagicMock(),
-        "psycopg2.extensions": MagicMock(),
-        "psycopg2.pool": MagicMock(),
-        "plotly": MagicMock(),
-        "plotly.graph_objects": MagicMock(),
-    }
+    sys.modules.pop("run", None)
+    with (
+        patch.object(data, "warm_default_view"),
+        patch.object(data, "warm_cache"),
+        patch.object(validation, "validate_data_contract", return_value=[]),
+        patch.object(validation, "log_validation_results"),
+    ):
+        import run
+    yield run.server.test_client()
+    sys.modules.pop("run", None)
 
-    with patch.dict(sys.modules, mock_modules):
-        # Import the Flask server from run.py
-        from flask import Flask, jsonify
 
-        app = Flask(__name__)
+def _db_with(get_conn):
+    db = MagicMock()
+    db.get_conn = get_conn
+    return patch.dict(sys.modules, {"db": db})
 
-        @app.route("/health")
-        def health():
-            return jsonify({"status": "ok"})
 
-        client = app.test_client()
+def test_health_ok_when_database_answers(client):
+    @contextmanager
+    def ok_conn():
+        yield MagicMock()
+
+    with _db_with(ok_conn):
         resp = client.get("/health")
-        assert resp.status_code == 200
-        assert resp.get_json() == {"status": "ok"}
+    assert resp.status_code == 200
+    assert resp.get_json() == {"status": "ok"}
+
+
+def test_health_503_when_database_is_down(client):
+    @contextmanager
+    def down_conn():
+        raise ConnectionError("no route to host")
+        yield  # pragma: no cover
+
+    with _db_with(down_conn):
+        resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.get_json() == {"status": "db_unavailable"}
