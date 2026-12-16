@@ -41,6 +41,23 @@ class TestDisplayProduction:
         assert result["Weekly Units"].iloc[0] == 100
         assert result["Status"].iloc[0] == "Stable"
 
+    def test_small_cases_keep_decimals_and_missing_pack_is_blank(self):
+        # Whole-case rounding printed a 0.3-case SKU as 0, and a missing
+        # case pack (NaN) as 0. Match the Production view: 2 decimals, blank.
+        df = pd.DataFrame([
+            {"sku": "A", "product_name": "Small", "doors": 5,
+             "weekly_units": 4.0, "weekly_cases": 0.333, "forecast_4w_cases": 1.337,
+             "trend_pct": 0.0, "status": "Stable"},
+            {"sku": "B", "product_name": "No pack", "doors": 5,
+             "weekly_units": 4.0, "weekly_cases": float("nan"),
+             "forecast_4w_cases": float("nan"), "trend_pct": 0.0, "status": "Stable"},
+        ])
+        result = _display_production(df)
+        assert result["Weekly Cases"].iloc[0] == 0.33
+        assert result["4-Wk Forecast (cases)"].iloc[0] == 1.34
+        assert pd.isna(result["Weekly Cases"].iloc[1])
+        assert pd.isna(result["4-Wk Forecast (cases)"].iloc[1])
+
 
 class TestDisplayRationalization:
     def test_columns_present(self):
