@@ -28,11 +28,13 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 import psycopg2
 
 import prod_guard
-from pathlib import Path
+
+from constants import CATEGORY_MAP
 
 
 def _load_dotenv(path=Path(__file__).resolve().parent.parent / ".env"):
@@ -45,8 +47,6 @@ def _load_dotenv(path=Path(__file__).resolve().parent.parent / ".env"):
 
 
 _load_dotenv()
-
-from constants import CATEGORY_MAP
 
 SCHEMA = "retail_velocity_decision_tool"
 TABLE = f"{SCHEMA}.stg_category_benchmarks"
