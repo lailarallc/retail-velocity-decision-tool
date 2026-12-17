@@ -28,11 +28,25 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 import psycopg2
 
 import prod_guard
+
 from constants import CATEGORY_MAP
+
+
+def _load_dotenv(path=Path(__file__).resolve().parent.parent / ".env"):
+    """Load the repo's gitignored .env; variables already set (CI, Fly) win."""
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            key, sep, val = line.strip().partition("=")
+            if sep and key and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), val.strip().strip("'\""))
+
+
+_load_dotenv()
 
 SCHEMA = "retail_velocity_decision_tool"
 TABLE = f"{SCHEMA}.stg_category_benchmarks"
