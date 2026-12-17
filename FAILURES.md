@@ -143,3 +143,7 @@
 **What happened:** Full picture runs over every view took many minutes each and were repeated until the owner stopped them.
 
 **Lesson:** Check figures as text first. Take pictures once, at the end, of the views that changed.
+
+## 2026-12-16: Nothing failed in the batch pass
+
+**Note:** all planned fixes landed. One near-miss: the first `/health` test rewrite imported `run.py` without patching `load_dotenv`, so a checkout with a `.env` would have loaded it into the test process. Code review caught it; fixed in the same branch.

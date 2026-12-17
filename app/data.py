@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 from io import StringIO
 from pathlib import Path
@@ -56,10 +57,25 @@ def _baked_key(prefix: str, *args: str) -> str:
     return "__".join(parts)
 
 
+_BAKED_NAME = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def _baked_path(name: str) -> Path | None:
+    """Path of a baked view, or None when the name could leave _BAKED_DIR.
+
+    Names are built from filter values a visitor can post (product line,
+    retailer, SKU), so anything outside [A-Za-z0-9_-] skips the bake and
+    falls through to the parameterized SQL path.
+    """
+    if not _BAKED_NAME.fullmatch(name):
+        return None
+    return _BAKED_DIR / f"{name}.json"
+
+
 def _load_baked_df(name: str) -> pd.DataFrame | None:
     """Load a baked DataFrame (split-orient JSON). Returns None if missing."""
-    path = _BAKED_DIR / f"{name}.json"
-    if not path.exists():
+    path = _baked_path(name)
+    if path is None or not path.exists():
         return None
     try:
         return pd.read_json(StringIO(path.read_text(encoding="utf-8")), orient="split")
@@ -69,8 +85,8 @@ def _load_baked_df(name: str) -> pd.DataFrame | None:
 
 def _load_baked_json(name: str):
     """Load a baked dict/list. Returns None if missing."""
-    path = _BAKED_DIR / f"{name}.json"
-    if not path.exists():
+    path = _baked_path(name)
+    if path is None or not path.exists():
         return None
     try:
         return json.loads(path.read_text(encoding="utf-8"))

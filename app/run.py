@@ -78,6 +78,15 @@ def health():
         return jsonify({"status": "db_unavailable"}), 503
 
 
+@server.after_request
+def security_headers(resp):
+    # No X-Frame-Options or CSP yet: framing and Dash's inline scripts
+    # need checking first (DECISIONS 2026-12-16).
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return resp
+
+
 app.layout = wrap(
     create_layout(),
     tool_name="Velocity Tool",

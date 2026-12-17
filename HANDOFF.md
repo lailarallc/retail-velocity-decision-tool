@@ -152,3 +152,16 @@
 ## 2026-12-12 — NEEDS-YOU batch
 
 - 2026-12-12 #67: README "Quick start" no longer sends readers to the archived refactor-older-cinderhaven-projects repo for a Docker Postgres. The repo documents no other local DB setup, so the pointer and its code block are gone; one line now says the app reads the Cinderhaven Data Platform marts through `DATABASE_URL`. Branch `claude/improve-2026-12-11` (worktree `retail-velocity-decision-tool-improve-2026-12-11`), local only. Note: `.env.example` still defaults `DATABASE_URL` to localhost:5432, which on this machine can be the prod fly proxy; not changed here.
+
+## 2026-12-16 — Batch /improve pass
+
+**Branch / worktree:** `claude/improve-2026-12-16` at `C:\Users\mssha\projects\published\retail-velocity-decision-tool-improve-2026-12-16`. Local only: not pushed, merged or deployed.
+
+**Did:** 8 commits. Baked-view name guard; pitch-export Production cases to 2 decimals with blank for a missing case pack; Excel formula injection off in both exporters; real /health test; nosniff + Referrer-Policy; `.env.example` DATABASE_URL blank. Tests 299 -> 307 passed (CI filter `-m "not db"`), ruff clean, gitleaks clean in history.
+
+**Needs you:**
+1. Merge `claude/improve-2026-12-16`: main deploys to Fly on push, so this needs your "merge it".
+2. Read-only DB role for the web app (carried from 2026-12-07; credentials).
+3. The due tracker listed this repo as overdue since May-June; PLAN already had a 2026-12-07 pass with next review 2027-01-04. Tracker row is stale.
+
+**Next:** X-Frame-Options/CSP after checking embedding; non-root image with a deploy test; filter allowlist; 2026-12-03 open items (phone layout look, PDF long names). Local tests ran on Dash 4.2 (app pins <4); CI uses the pinned version.

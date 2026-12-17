@@ -99,8 +99,10 @@ def _display_production(df: pd.DataFrame) -> pd.DataFrame:
         "Product Name": df["product_name"],
         "Doors": df["doors"],
         "Weekly Units": df["weekly_units"].round(0).astype(int),
-        "Weekly Cases": df["weekly_cases"].fillna(0).round(0).astype(int),
-        "4-Wk Forecast (cases)": df["forecast_4w_cases"].fillna(0).round(0).astype(int),
+        # Two decimals, like the Production view: whole cases showed a SKU
+        # under half a case as 0. A missing case pack stays blank, not 0.
+        "Weekly Cases": df["weekly_cases"].round(2),
+        "4-Wk Forecast (cases)": df["forecast_4w_cases"].round(2),
         "Trend %": df["trend_pct"].round(2),
         "Status": df["status"],
     }
@@ -148,7 +150,11 @@ def build_pitch_excel(
     data = _gather(retailer, product_line, threshold)
     buf = BytesIO()
 
-    with pd.ExcelWriter(buf, engine="xlsxwriter") as writer:
+    # Text that starts with "=" (a product name, say) stays text, not a formula.
+    with pd.ExcelWriter(
+        buf, engine="xlsxwriter",
+        engine_kwargs={"options": {"strings_to_formulas": False}},
+    ) as writer:
         wb = writer.book
 
         # -- Formats --

@@ -41,6 +41,23 @@ class TestDisplayProduction:
         assert result["Weekly Units"].iloc[0] == 100
         assert result["Status"].iloc[0] == "Stable"
 
+    def test_small_cases_keep_decimals_and_missing_pack_is_blank(self):
+        # Whole-case rounding printed a 0.3-case SKU as 0, and a missing
+        # case pack (NaN) as 0. Match the Production view: 2 decimals, blank.
+        df = pd.DataFrame([
+            {"sku": "A", "product_name": "Small", "doors": 5,
+             "weekly_units": 4.0, "weekly_cases": 0.333, "forecast_4w_cases": 1.337,
+             "trend_pct": 0.0, "status": "Stable"},
+            {"sku": "B", "product_name": "No pack", "doors": 5,
+             "weekly_units": 4.0, "weekly_cases": float("nan"),
+             "forecast_4w_cases": float("nan"), "trend_pct": 0.0, "status": "Stable"},
+        ])
+        result = _display_production(df)
+        assert result["Weekly Cases"].iloc[0] == 0.33
+        assert result["4-Wk Forecast (cases)"].iloc[0] == 1.34
+        assert pd.isna(result["Weekly Cases"].iloc[1])
+        assert pd.isna(result["4-Wk Forecast (cases)"].iloc[1])
+
 
 class TestDisplayRationalization:
     def test_columns_present(self):
@@ -79,3 +96,37 @@ class TestDisplayLaunch:
         result = _display_launch(df)
         assert "Launch Date" in result.columns
         assert result["Status"].iloc[0] == "On Track"
+
+
+def test_excel_writes_leading_equals_as_text(monkeypatch):
+    # A product line (posted by the visitor) or product name starting with
+    # "=" must land as text, not as a formula Excel would evaluate.
+    from io import BytesIO
+
+    import openpyxl
+
+    import pitch_export
+
+    empty = pd.DataFrame()
+    monkeypatch.setattr(pitch_export, "_gather", lambda *a: {
+        "latest": "2025-12-27", "shelf": empty, "production": empty,
+        "rationalization": empty, "launch": empty,
+    })
+    out = pitch_export.build_pitch_excel("All Retailers", "=1+2", 2.0)
+    ws = openpyxl.load_workbook(BytesIO(out["content"]))["Summary"]
+    assert ws["B4"].value == "=1+2"
+    assert ws["B4"].data_type == "s"
+
+
+def test_view_excel_export_writes_leading_equals_as_text():
+    # The per-view Download buttons use components.excel_download_data.
+    from io import BytesIO
+
+    import openpyxl
+
+    from components import excel_download_data
+
+    out = excel_download_data(pd.DataFrame({"Product Name": ["=1+2"]}), "Sheet1", "x")
+    cell = openpyxl.load_workbook(BytesIO(out["content"]))["Sheet1"]["A2"]
+    assert cell.value == "=1+2"
+    assert cell.data_type == "s"
