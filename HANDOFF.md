@@ -165,3 +165,15 @@
 3. The due tracker listed this repo as overdue since May-June; PLAN already had a 2026-12-07 pass with next review 2027-01-04. Tracker row is stale.
 
 **Next:** X-Frame-Options/CSP after checking embedding; non-root image with a deploy test; filter allowlist; 2026-12-03 open items (phone layout look, PDF long names). Local tests ran on Dash 4.2 (app pins <4); CI uses the pinned version.
+
+## 2026-12-17 19:12
+
+**What changed:** `app/seed_benchmarks.py` and `scripts/export_from_postgres.py` now load secrets from this repo's gitignored `.env` (PR #28).
+
+**Why:** Secrets come from the repo's own `.env`, never from Windows variables (global CLAUDE.md, 2026-12-17). CI and live apps keep their own secrets.
+
+**State:** This repo uses its own database login, so today's superuser rotation did not touch it; one script was proven to connect from `.env` alone.
+
+**Next:** Nothing open from this change.
+
+---
