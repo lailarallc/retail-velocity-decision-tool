@@ -309,3 +309,10 @@ schema.
 - **Headers:** nosniff and `Referrer-Policy: strict-origin-when-cross-origin` only. No X-Frame-Options or CSP until someone checks whether the page is framed anywhere and what Dash's inline scripts need.
 - **Non-root Docker user deferred:** the Fly volume at `/cache` is root-owned and `data.py` writes the cache there; switching users without a deploy test could break caching.
 - **Safe defaults taken for the owner (batch rule):** no change to DB roles or credentials; nothing pushed, merged or deployed; this repo deploys on push, so merging is the owner's call.
+
+## 2026-12-18: The app keeps its one database login; a separate write login was declined
+
+- **Decision (owner):** the live app stays on `retail_velocity_decision_tool` for both serving pages and the deploy-time seed. A read-only login for the app plus a separate write login for `release_command` was considered and declined.
+- **Why:** the app was never on the superuser. Its login is a non-superuser that owns only its own schema; the one table it can write is `stg_category_benchmarks`, which every deploy re-seeds (checked live 2026-12-18). It reads the platform through `cinderhaven_reader`. A second login would add code and another secret, and would only guard against an app bug writing to its own sample-data table.
+- **Scope:** the live app's `DATABASE_URL`. Closes the read-only-login item carried in HANDOFF since 2026-12-07.
+- **Do not:** swap in a read-only login alone; `app/seed_benchmarks.py` would fail and stop the deploy. Reopen this if the login gains write access outside its own schema.

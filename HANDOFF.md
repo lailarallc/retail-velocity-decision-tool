@@ -189,3 +189,15 @@
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-18 11:27
+
+**What changed:** Recorded the owner's decision to keep the app's one non-superuser database login; a separate write login was declined.
+
+**Why:** The login can write only its own benchmark table, so a second one adds code and a secret for little gain.
+
+**State:** Docs only; no code, role or secret changed. This closes the read-only DB role item in the 2026-12-07 and 2026-12-16 entries.
+
+**Next:** Nothing open from this change.
+
+---
