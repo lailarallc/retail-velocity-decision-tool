@@ -9,8 +9,13 @@ permissions:
   contents: read
 
 jobs:
+  # The deploy waits for the repo's own test workflow; a failure there stops it.
+  tests:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
     name: Deploy
+    needs: tests
     runs-on: ubuntu-latest
     concurrency: deploy-group
     steps:
