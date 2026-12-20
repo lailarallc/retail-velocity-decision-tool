@@ -8,3 +8,4 @@ tests/test_canonical_regression.py	revenue.retail_scan.trailing_12m	1	,.2f	reven
 tests/test_canonical_regression.py	distribution.authorizations.trailing_36m	1	,.0f	"""Canonical: {} distribution
 tests/test_canonical_regression.py	distribution.authorizations.cy2023	1	,.0f	({} cy2023
 tests/test_canonical_regression.py	distribution.authorizations.cy2025	1	,.0f	+ {} in 2025)
+README.md	universe.stores_total.all_time	1	.0f	scan data across {} stores

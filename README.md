@@ -30,7 +30,7 @@ A $15M–$50M brand pays for syndicated data and gets back description, not pres
 
 Built on a synthetic dataset for Cinderhaven Provisions, a fictional ~$25M specialty food company with 50 SKUs across five product lines (Artisan Sauces, Pantry Staples, Specialty Condiments, Dried Goods, Snack Bites):
 
-- **1.2M rows** of weekly scan data across 902 stores
+- **1.3M rows** of weekly scan data across 640 stores
 - **6 contracted retailers:** Walmart (~500 doors), Costco (~80), Whole Foods (~120), Sprouts, Kroger, Regional Group
 - **3 distributors + DTC:** UNFI, KeHE, DPI Northwest, Shopify (DTC)
 - Realistic promotional history, data-quality-driven chargebacks traceable to product master defects, seasonal patterns, stockout events, new product cannibalization, price changes, and organic velocity trends
