@@ -111,6 +111,38 @@ def init_cache(app) -> None:
     cache.init_app(app)
 
 
+# Cache filters. Caching a failed read would serve it for the whole TTL, so
+# each one refuses it and the next call retries.
+
+def _has_data(result) -> bool:
+    """False for an empty result, or a frame whose read partly failed."""
+    if isinstance(result, tuple):
+        result = result[0]
+    if isinstance(result, pd.DataFrame):
+        return not result.empty and not result.attrs.get("read_failed")
+    return bool(result)
+
+
+def _has_risk_revenue(summary: dict) -> bool:
+    """False when the at-risk revenue is 0: unavailable, or a cheap true zero."""
+    return bool(summary["shelf_at_risk_revenue"])
+
+
+def _has_risk_share(risk: dict) -> bool:
+    return risk["share_pct"] is not None
+
+
+def _checks_ran(summary: dict) -> bool:
+    """False when a table count or contract check could not run. A check that
+    ran and found bad data is a real answer."""
+    from validation import COULD_NOT_RUN
+
+    return (
+        all(t["rows"] and t["status"] == "Pass" for t in summary["table_stats"])
+        and all(c["detail"] != COULD_NOT_RUN for c in summary["check_details"])
+    )
+
+
 # ============================================================
 # Helpers
 # ============================================================
@@ -146,7 +178,7 @@ def promo_retailer_clause(retailer: str, column: str = "retailer") -> tuple[str,
 # Utility lookups
 # ============================================================
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_product_lines() -> list[str]:
     baked = _load_baked_json("product_lines")
     if baked is not None:
@@ -159,7 +191,7 @@ def get_product_lines() -> list[str]:
         return [r[0] for r in cur.fetchall()]
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_skus_for_line(product_line: str) -> list[tuple[str, str]]:
     """Return [(sku, product_name), ...] for one product line."""
     safe = product_line.lower().replace(" ", "_")
@@ -176,7 +208,7 @@ def get_skus_for_line(product_line: str) -> list[tuple[str, str]]:
         return cur.fetchall()
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_sku_meta(sku: str) -> tuple[str, str] | None:
     """Return (product_name, product_line) for a SKU, or None."""
     with get_conn() as conn:
@@ -188,7 +220,7 @@ def get_sku_meta(sku: str) -> tuple[str, str] | None:
         return cur.fetchone()
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_latest_week() -> str:
     baked = _load_baked_json("latest_week")
     if baked is not None:
@@ -202,7 +234,7 @@ def get_latest_week() -> str:
         return result
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_promo_skus(retailer: str) -> list[str]:
     promo_sql, promo_params = promo_retailer_clause(retailer)
     with get_conn() as conn:
@@ -265,7 +297,7 @@ def _shelf_risk_breakdown() -> tuple[set[str], set[str], float, bool]:
     return at_risk, warning, revenue, revenue_complete
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_risk_share)
 def get_shelf_risk_by_retailer() -> dict:
     """What the headline adds up: SKUs below threshold at each retailer, and
     their share of weekly wholesale sales across the physical retailers.
@@ -296,7 +328,7 @@ def get_shelf_risk_by_retailer() -> dict:
     }
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_risk_revenue)
 def get_portfolio_summary() -> dict:
     """Aggregate portfolio-wide metrics by composing decision-mode queries.
 
@@ -392,7 +424,7 @@ def get_portfolio_summary() -> dict:
 # Time-series data for trend charts
 # ============================================================
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_weekly_velocity_trend(
     retailer: str, skus: list[str], weeks: int = 12,
 ) -> pd.DataFrame:
@@ -425,7 +457,7 @@ def get_weekly_velocity_trend(
         return pd.read_sql(sql, conn, params=ret_params + skus + [latest])
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_weekly_total_units(retailer: str, weeks: int = 12) -> pd.DataFrame:
     """Total units per week across all SKUs for a retailer scope.
 
@@ -449,7 +481,7 @@ def get_weekly_total_units(retailer: str, weeks: int = 12) -> pd.DataFrame:
         return pd.read_sql(sql, conn, params=ret_params + [latest])
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_launch_velocity_curve(sku: str) -> pd.DataFrame:
     """Weekly avg velocity since launch for a single SKU (physical stores).
 
@@ -482,7 +514,7 @@ def get_launch_velocity_curve(sku: str) -> pd.DataFrame:
 # Data quality summary
 # ============================================================
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_checks_ran)
 def get_data_quality_summary() -> dict:
     """Run validation checks and gather data quality metrics.
 
@@ -591,7 +623,7 @@ def get_data_quality_summary() -> dict:
 # Decision data functions
 # ============================================================
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_shelf_defense_data(retailer: str, product_line: str | None) -> pd.DataFrame:
     if product_line is None:
         baked = _load_baked_df(_baked_key("shelf_defense", retailer))
@@ -632,7 +664,7 @@ def get_shelf_defense_data(retailer: str, product_line: str | None) -> pd.DataFr
     return df.reset_index(drop=True)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_production_data(retailer: str, product_line: str | None) -> pd.DataFrame:
     if product_line is None:
         baked = _load_baked_df(_baked_key("production", retailer))
@@ -710,7 +742,7 @@ def get_production_data(retailer: str, product_line: str | None) -> pd.DataFrame
     return df
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_promo_roi_data(retailer: str, sku_filter: str | None) -> tuple[pd.DataFrame, int]:
     if sku_filter is None:
         baked = _load_baked_df(_baked_key("promo_roi", retailer))
@@ -803,7 +835,7 @@ def get_promo_roi_data(retailer: str, sku_filter: str | None) -> tuple[pd.DataFr
     return apply_promo_calcs(df)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_promo_weekly_velocity(promo_id: str, sku: str, retailer: str) -> pd.DataFrame:
     ret_sql, ret_params = retailer_clause(retailer)
 
@@ -837,7 +869,7 @@ def _score_expansion(df: pd.DataFrame) -> pd.DataFrame:
     return df.sort_values("score", ascending=False).reset_index(drop=True)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_expansion_data(focus_sku: str, retailer: str | None) -> pd.DataFrame:
     """Stores where focus_sku is NOT authorized but same-line SKUs perform well."""
     safe_ret = (retailer or "all").lower().replace(" ", "_")
@@ -890,7 +922,7 @@ def get_expansion_data(focus_sku: str, retailer: str | None) -> pd.DataFrame:
     return _score_expansion(df)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_pruning_data(retailer: str, product_line: str | None) -> pd.DataFrame:
     """Per (sku, store) currently authorized at retailer: 13-week avg velocity."""
     if product_line is None:
@@ -939,7 +971,7 @@ def get_pruning_data(retailer: str, product_line: str | None) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_rationalization_data(retailer: str, product_line: str | None) -> pd.DataFrame:
     """Per-SKU 13-week velocity, margin, and door count at the chosen retailer."""
     if product_line is None:
@@ -984,7 +1016,7 @@ def get_rationalization_data(retailer: str, product_line: str | None) -> pd.Data
     return df
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_launch_data() -> pd.DataFrame:
     """One row per SKU launched in the last 52 weeks, with window averages."""
     baked = _load_baked_df("launch_data")
@@ -1031,7 +1063,7 @@ def get_launch_data() -> pd.DataFrame:
     return df
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_launch_weekly(sku: str) -> pd.DataFrame:
     sql = """
         WITH phys_stores AS (
@@ -1054,7 +1086,7 @@ def get_launch_weekly(sku: str) -> pd.DataFrame:
         return pd.read_sql(sql, conn, params=[sku, sku])
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_pricing_data(retailer: str, sku_filter: str | None,
                      product_line_filter: str | None) -> pd.DataFrame:
     """Per-SKU baseline / promo / post-promo velocity at one retailer."""
@@ -1145,7 +1177,7 @@ def get_pricing_data(retailer: str, sku_filter: str | None,
 # Category benchmark data
 # ============================================================
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_category_benchmark(retailer: str, product_line: str | None = None) -> pd.DataFrame:
     """Category avg velocity per product line at a retailer (last 8 weeks)."""
     if product_line is None:
@@ -1212,6 +1244,7 @@ def get_category_benchmark(retailer: str, product_line: str | None = None) -> pd
         except psycopg2.Error:
             logging.getLogger("data").debug("stg_category_benchmarks unavailable", exc_info=True)
             cat_df = pd.DataFrame()
+            ch_df.attrs["read_failed"] = True
 
     if cat_df.empty:
         return ch_df.assign(category_avg=pd.NA, vs_category_pct=pd.NA)
@@ -1228,7 +1261,7 @@ def get_category_benchmark(retailer: str, product_line: str | None = None) -> pd
     return result.reset_index(drop=True)
 
 
-@cache.memoize(timeout=3600)
+@cache.memoize(timeout=3600, response_filter=_has_data)
 def get_category_benchmark_weekly(
     retailer: str, category: str, weeks: int = 12,
 ) -> pd.DataFrame:
