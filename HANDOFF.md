@@ -213,3 +213,15 @@
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-22 12:05
+
+**What changed:** dead database connections are replaced on checkout, and a failed read is never cached (PR #35, 10defad)
+
+**Why:** The app sleeps when idle and its open database connections die. The first visit after that could show empty views, and some failed reads (category benchmarks, at-risk revenue, data-quality checks) were then cached. Same bug as production-demand-forecast.
+
+**State:** Deployed. New tests: 10 of 10 failed on the old code; full suite 317 passed, 11 skipped. All 10 views unchanged at 1440 and 375. Wake test: suspended 61 minutes, then every view matched, and the log shows one dead connection discarded and no failed read. The app's own database login, and how it is read, are unchanged.
+
+**Next:** Nothing open from this change.
+
+---
