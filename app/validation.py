@@ -22,10 +22,14 @@ from db import get_conn
 log = logging.getLogger("validation")
 
 
+# What visitors see when a check could not run; data.py never caches it.
+COULD_NOT_RUN = "check could not run (details in server log)"
+
+
 def _failed(exc: BaseException) -> str:
     """Log the real error; show visitors a fixed message (no SQL, host or user)."""
     log.error("validation check failed", exc_info=exc)
-    return "check could not run (details in server log)"
+    return COULD_NOT_RUN
 
 EXPECTED_RETAILERS = (
     (set(PHYSICAL_RETAILERS) | set(REGIONAL_CHAINS) | {"UNFI", "DTC"})
