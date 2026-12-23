@@ -36,7 +36,7 @@ Built on a synthetic dataset for Cinderhaven Provisions, a fictional ~$25M speci
 - **3 distributors + DTC:** UNFI, KeHE, DPI Northwest, Shopify (DTC)
 - Realistic promotional history, data-quality-driven chargebacks traceable to product master defects, seasonal patterns, stockout events, new product cannibalization, price changes, and organic velocity trends
 
-Data source: the Cinderhaven Data Platform — a Postgres database with dbt-managed staging, intermediate, and mart tables, hosted on Fly.io with local Docker for development. All decision modes operate on the full 50-SKU set; stores and scan data cover the six retailers above. Launch Health is empty because no SKU launched in the last 52 weeks. The delisting thresholds are settings for this synthetic demo, not any retailer's published hurdle.
+Data source: the Cinderhaven Data Platform — a Postgres database with dbt-managed staging, intermediate, and mart tables, hosted on Fly.io, with a local copy on native PostgreSQL 17 for development. All decision modes operate on the full 50-SKU set; stores and scan data cover the six retailers above. Launch Health is empty because no SKU launched in the last 52 weeks. The delisting thresholds are settings for this synthetic demo, not any retailer's published hurdle.
 
 ## Quick start
 
