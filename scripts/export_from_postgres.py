@@ -20,8 +20,8 @@ mirror yourself first if you need a rollback.
 
 Usage:
     flyctl proxy 5434:5432 -a cinderhaven-db      # in another terminal
-    POSTGRES_PASSWORD=... python scripts/export_from_postgres.py
-    # or: DATABASE_URL=postgresql://... python scripts/export_from_postgres.py
+    DATABASE_URL=postgresql://... python scripts/export_from_postgres.py
+    # or: PGUSER=... POSTGRES_PASSWORD=... python scripts/export_from_postgres.py
     # override target: RVDT_SQLITE_OUT=/tmp/mirror.db python scripts/export_from_postgres.py
 """
 from __future__ import annotations
@@ -49,7 +49,7 @@ _load_dotenv()
 
 PGPORT = os.environ.get("PGPORT", "5434")
 PGPASS = os.environ.get("POSTGRES_PASSWORD", "")
-PGUSER = os.environ.get("PGUSER", "postgres")
+PGUSER = os.environ.get("PGUSER", "")  # no default: this repo never connects as postgres
 PGHOST = os.environ.get("PGHOST", "127.0.0.1")
 PGDB = os.environ.get("PGDATABASE", "cinderhaven")
 # DATABASE_URL, if set, is supplied by the operator's environment — never
@@ -182,8 +182,8 @@ def _coerce(value, kind):
 
 
 def export():
-    if not PGPASS and "DATABASE_URL" not in os.environ:
-        print("Set POSTGRES_PASSWORD or DATABASE_URL.", file=sys.stderr)
+    if not DB_URL and not (PGUSER and PGPASS):
+        print("Set DATABASE_URL, or PGUSER with POSTGRES_PASSWORD.", file=sys.stderr)
         sys.exit(1)
 
     print("Connecting to Postgres...")
