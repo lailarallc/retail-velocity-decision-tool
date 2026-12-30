@@ -285,12 +285,14 @@ def layout() -> html.Div:
             kpi_row,
             html.H4(
                 "Attention areas",
-                style={"marginTop": "1.25rem", "marginBottom": "0.5rem"},
+                style={"marginTop": "1.25rem", "marginBottom": "0.5rem",
+                       "fontFamily": "var(--ll-serif)", "fontWeight": "600"},
             ),
             risk_cards,
             html.H4(
                 "Production velocity distribution",
-                style={"marginTop": "1.25rem", "marginBottom": "0.5rem"},
+                style={"marginTop": "1.25rem", "marginBottom": "0.5rem",
+                       "fontFamily": "var(--ll-serif)", "fontWeight": "600"},
             ),
             prod_bar,
         ],

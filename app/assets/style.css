@@ -257,7 +257,7 @@ body {
 }
 
 .view-tab--on.tab {
-    border-bottom-color: var(--ll-red-42) !important;
+    border-bottom-color: var(--ll-chicago-20) !important;
     color: var(--ll-ink);
     font-weight: 600;
 }
