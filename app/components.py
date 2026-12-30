@@ -17,7 +17,7 @@ import pandas as pd
 from dash import html
 
 from constants import (
-    RED,
+    ERROR_RED,
     TEXT_SEC,
 )
 
@@ -168,7 +168,7 @@ def error_card(title: str, message: str, exc: BaseException | None = None) -> db
         logging.getLogger(__name__).error("%s: %s", title, message, exc_info=exc)
     return dbc.Card(
         dbc.CardBody([
-            html.H5(title, style={"color": RED, "fontWeight": "600"}),
+            html.H5(title, style={"color": ERROR_RED, "fontWeight": "600"}),
             html.P(message, style={"color": TEXT_SEC}),
         ]),
         className="error-card",
