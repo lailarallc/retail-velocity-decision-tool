@@ -60,7 +60,11 @@ def wrap(layout, tool_name: str, footer_note: str = None, no_container: bool = F
                 target="_blank",
                 rel="noopener",
             ),
-            ": data hygiene and process hygiene.",
+            ": data operations, data and process hygiene, and business intelligence. ",
+            html.A("Write to me", href="https://lailarallc.com/contact", target="_blank", rel="noopener"),
+            ". ",
+            html.A("See more examples", href="https://lailarallc.com/work", target="_blank", rel="noopener"),
+            ".",
         ]),
     ]
     if footer_note:
