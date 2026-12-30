@@ -28,9 +28,10 @@ WHITE        = "#ffffff"
 PAGE_BG      = "#f5f3ee"   # canvas — warm off-white replaces cold grey
 
 # Brand red (Economist Red)
-RED          = "#cc100a"   # Red-42: INK ONLY — labels, values, text, 1px rules
-DARK_RED     = "#7a0906"   # Red-18: emphasis, promo-backfired bars
-BAR_RED      = "#8e0b07"   # Red-20: red bar/point FILLS (RED #cc100a is never a fill)
+RED          = "#b04468"   # Tokyo-40 (berry): labels, values, text, 1px rules. Red-42 is for errors only (2027)
+DARK_RED     = "#6f1037"   # Tokyo-20: emphasis, promo-backfired bars
+BAR_RED      = "#8f2b4f"   # Tokyo-30: negative bar/point FILLS
+ERROR_RED    = "#cc100a"   # Red-42: error messages only
 
 # Accent — Chicago (blue)
 CHICAGO      = "#1f2e7a"   # Chicago-20: primary button, chart anchor
@@ -52,7 +53,7 @@ SG_DARK      = "#024671"   # Sky-20: chart dark pair
 SG_LIGHT     = "#89c4f8"   # Sky-70: chart light pair
 
 # Surface tints (step 95 — surface fills only, never data bars)
-RED_FAINT    = "#fce8e7"   # Red-95
+RED_FAINT    = "#fee8ed"   # Tokyo-95
 GREEN_FAINT  = "#e1ede8"   # HK-95
 ORANGE_FAINT = "#e4f2fe"   # Sky-95
 DARK_RED_FAINT = "#fee8ed" # Tokyo-95
