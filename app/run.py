@@ -94,7 +94,8 @@ app.layout = wrap(
     footer_note=(
         "Demo: Cinderhaven Provisions is a fictional brand on a synthetic "
         "dataset, built to demonstrate the tool. Three years of weekly scan "
-        "data through 2025-12-27, 6 retail channels."
+        "data through 2025-12-27, 6 retail channels. Velocity and sales are "
+        "counted from the scan data. The 4-week forecast is estimated."
     ),
 )
 register_callbacks(app)
