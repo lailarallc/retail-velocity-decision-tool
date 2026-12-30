@@ -37,43 +37,43 @@ CHICAGO      = "#1f2e7a"   # Chicago-20: primary button, chart anchor
 CHICAGO_LT   = "#8e9ad0"   # Chicago-70: chart light pair
 
 # Secondary — Hong Kong (teal)
-TEAL         = "#158f75"   # HK-35: positive / safe / accent
-HK_DARK      = "#0c6552"   # HK-20: chart dark pair
-HK_LIGHT     = "#6dcdb5"   # HK-70: chart light pair
+TEAL         = "#00775a"   # HK-35: positive / safe / accent
+HK_DARK      = "#195947"   # HK-20: chart dark pair
+HK_LIGHT     = "#91bbaa"   # HK-70: chart light pair
 
 # Secondary — Tokyo (berry/rose)
-TOKYO        = "#b82d4a"   # Tokyo-40: contrast data, alert-adjacent
-TOKYO_DARK   = "#7e1f34"   # Tokyo-20: chart dark pair
-TOKYO_LIGHT  = "#e68a9a"   # Tokyo-70: chart light pair
+TOKYO        = "#b04468"   # Tokyo-40: contrast data, alert-adjacent
+TOKYO_DARK   = "#6f1037"   # Tokyo-20: chart dark pair
+TOKYO_LIGHT  = "#ee91ab"   # Tokyo-70: chart light pair
 
 # Tertiary — Singapore (orange)
-ORANGE       = "#ee8a2a"   # SG-55: warning, warm emphasis
-SG_DARK      = "#7a3d10"   # SG-20: chart dark pair
-SG_LIGHT     = "#f6b97c"   # SG-70: chart light pair
+ORANGE       = "#3a8fd0"   # Sky-55: warning, warm emphasis
+SG_DARK      = "#024671"   # Sky-20: chart dark pair
+SG_LIGHT     = "#89c4f8"   # Sky-70: chart light pair
 
 # Surface tints (step 95 — surface fills only, never data bars)
 RED_FAINT    = "#fce8e7"   # Red-95
-GREEN_FAINT  = "#e4f5f0"   # HK-95
-ORANGE_FAINT = "#fdeee0"   # SG-95
-DARK_RED_FAINT = "#fbe9ed" # Tokyo-95
+GREEN_FAINT  = "#e1ede8"   # HK-95
+ORANGE_FAINT = "#e4f2fe"   # Sky-95
+DARK_RED_FAINT = "#fee8ed" # Tokyo-95
 
 # Benchmark reference
 BENCHMARK_REF = "#666666"  # London-40, dashed 2px — replaces old blue
 
 # Fonts
-FONT_SERIF   = "'Playfair Display', Georgia, 'Times New Roman', serif"
+FONT_SERIF   = "'Source Serif 4', Georgia, 'Times New Roman', serif"
 FONT_SANS    = "'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 # Categorical chart palette (paired: 5 families × 2 stops)
 CHART_PALETTE = [
     "#1f2e7a",  # Chicago-20
     "#8e9ad0",  # Chicago-70
-    "#0c6552",  # HK-20
-    "#6dcdb5",  # HK-70
-    "#7e1f34",  # Tokyo-20
-    "#e68a9a",  # Tokyo-70
-    "#7a3d10",  # SG-20
-    "#f6b97c",  # SG-70
+    "#195947",  # HK-20
+    "#91bbaa",  # HK-70
+    "#6f1037",  # Tokyo-20
+    "#ee91ab",  # Tokyo-70
+    "#024671",  # Sky-20
+    "#89c4f8",  # Sky-70
     "#8e0b07",  # Red-20
     "#ee8880",  # Red-70
 ]
@@ -81,13 +81,13 @@ CHART_PALETTE = [
 # Trend line palette (distinct hues for multi-SKU line charts)
 TREND_PALETTE = [
     "#1f2e7a",  # Chicago-20
-    "#0c6552",  # HK-20
-    "#7e1f34",  # Tokyo-20
-    "#7a3d10",  # SG-20
+    "#195947",  # HK-20
+    "#6f1037",  # Tokyo-20
+    "#024671",  # Sky-20
     "#8e0b07",  # Red-20
     "#8e9ad0",  # Chicago-70
-    "#6dcdb5",  # HK-70
-    "#e68a9a",  # Tokyo-70
+    "#91bbaa",  # HK-70
+    "#ee91ab",  # Tokyo-70
 ]
 
 # ============================================================
