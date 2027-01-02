@@ -39,7 +39,7 @@ from constants import (
     TEXT_SEC,
     THRESHOLDS,
 )
-from data import get_promo_roi_data, get_promo_weekly_velocity
+from data import PROMOTIONS_NOT_IN_DATA, get_promo_roi_data, get_promo_weekly_velocity, promotions_are_priced
 from retailer_labels import code, in_sentence, label, real, slug
 
 
@@ -90,6 +90,8 @@ def layout(
     )
 
     try:
+        if not promotions_are_priced():
+            return empty_state(PROMOTIONS_NOT_IN_DATA)
         df, n_excluded = get_promo_roi_data(retailer, sku_filter)
     except Exception as exc:
         return error_card(

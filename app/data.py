@@ -742,6 +742,24 @@ def get_production_data(retailer: str, product_line: str | None) -> pd.DataFrame
     return df
 
 
+PROMOTIONS_NOT_IN_DATA = (
+    "Not in this data: what the promotions cost, the prices they cut to, and how much they lifted sales. "
+    "The calendar lists each promotion and its planned discount, but no sale in this data was made at a promotion price, "
+    "so a return or a price response worked out from it would be made up."
+)
+
+
+@cache.memoize(timeout=3600)
+def promotions_are_priced() -> bool:
+    """Whether any promotion in the data has a cost. Costs, price cuts and lift are in the data together or not at all
+    (owner, 2027-01-01), so without one the two promotion pages say so and calculate nothing."""
+    baked = _load_baked_json("promotions_priced")
+    if baked is not None:
+        return bool(baked)
+    with get_conn() as conn:
+        return bool(pd.read_sql("SELECT COUNT(promo_cost) AS n FROM fct_promotions", conn)["n"].iloc[0])
+
+
 @cache.memoize(timeout=3600, response_filter=_has_data)
 def get_promo_roi_data(retailer: str, sku_filter: str | None) -> tuple[pd.DataFrame, int]:
     if sku_filter is None:

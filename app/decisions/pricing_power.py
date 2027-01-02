@@ -40,7 +40,7 @@ from constants import (
     THRESHOLDS,
     WHITE,
 )
-from data import get_pricing_data
+from data import PROMOTIONS_NOT_IN_DATA, get_pricing_data, promotions_are_priced
 from retailer_labels import in_sentence, label, slug
 
 
@@ -100,6 +100,8 @@ def layout(
         return empty_state("Select a SKU to view its pricing power analysis.")
 
     try:
+        if not promotions_are_priced():
+            return empty_state(PROMOTIONS_NOT_IN_DATA)
         df = get_pricing_data(retailer, effective_sku, effective_pl)
     except Exception as exc:
         return error_card(

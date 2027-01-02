@@ -63,6 +63,7 @@ from data import (
     get_rationalization_data,
     get_shelf_defense_data,
     get_skus_for_line,
+    promotions_are_priced,
 )
 
 
@@ -114,7 +115,9 @@ def bake():
         _try(f"production__{safe}", lambda r=ret: get_production_data(r, None))
         _try(f"rationalization__{safe}", lambda r=ret: get_rationalization_data(r, None))
 
-    for ret in ALL_PHYSICAL_OR_AGG:
+    # Without a promotion cost the two promotion pages calculate nothing, so nothing calculated is kept in the files either.
+    priced = _try("promotions_priced", promotions_are_priced)
+    for ret in ALL_PHYSICAL_OR_AGG if priced else []:
         safe = ret.lower().replace(" ", "_")
         _try(f"promo_roi__{safe}", lambda r=ret: get_promo_roi_data(r, None)[0])
         _try(f"pricing__{safe}", lambda r=ret: get_pricing_data(r, None, None))
@@ -122,6 +125,10 @@ def bake():
     for ret in ALL_PHYSICAL_OR_AGG:
         safe = ret.lower().replace(" ", "_")
         _try(f"category_benchmark__{safe}", lambda r=ret: get_category_benchmark(r, None))
+
+    if priced is False:
+        for old in [*OUT.glob("promo_roi__*.json"), *OUT.glob("pricing__*.json")]:
+            old.unlink()
 
     if lines:
         skus = get_skus_for_line(lines[0])
